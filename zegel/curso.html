@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Curso · Zegel IPAE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<!-- Detalle de curso: se abre como curso.html?cod=DSI-401#notas -->
+<body data-theme="zegel" data-app="zegel" data-menu="academico" data-page="cursos" data-root="../">
+
+  <main class="main" id="main">
+    <div class="breadcrumb"><a href="inicio.html">Inicio</a><i data-icon="chevron-right"></i><a href="cursos.html">Mis cursos</a><i data-icon="chevron-right"></i><strong id="crumb">Curso</strong></div>
+
+    <!-- Cabecera del curso (curso.js) -->
+    <section class="course-hero" id="hero"></section>
+
+    <!-- Tabs: Contenido / Entregas / Notas / Anuncios (sincronizadas con el #hash) -->
+    <div class="tabs" id="tabs" style="margin:24px 0 20px">
+      <button class="tab" type="button" data-tab="contenido">Contenido</button>
+      <button class="tab" type="button" data-tab="entregas">Entregas</button>
+      <button class="tab" type="button" data-tab="notas">Notas y calculadora</button>
+      <button class="tab" type="button" data-tab="anuncios">Anuncios</button>
+    </div>
+
+    <div data-panel="contenido" id="p-contenido"></div>
+    <div data-panel="entregas" id="p-entregas" hidden></div>
+    <div data-panel="notas" id="p-notas" hidden></div>
+    <div data-panel="anuncios" id="p-anuncios" hidden></div>
+  </main>
+
+  <script src="../assets/js/icons.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/shell.js"></script>
+  <script src="../assets/js/pages/zegel-data.js"></script>
+  <script src="../assets/js/pages/zegel-curso.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar sesión · InLearning Escuelas</title>
+  <!-- Tipografías EVA: Montserrat (títulos) y Mulish (cuerpo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div class="login">
+
+    <!-- ===== Panel izquierdo: identidad InLearning y sus institutos ===== -->
+    <section class="login-hero" aria-label="InLearning Escuelas">
+      <span class="inl-wordmark on-dark">
+        <span class="mark">in</span>
+        <span class="txt">inlearning<small>Escuelas</small></span>
+      </span>
+
+      <div>
+        <h1>Un solo acceso para <em>todos</em> tus institutos.</h1>
+        <p>Ingresa una vez y accede a IDAT, Zegel IPAE, Corriente Alterna e ITS desde la misma plataforma.</p>
+      </div>
+
+      <div class="hero-brands">
+        <span class="caption">Nuestras marcas</span>
+        <div class="logos">
+          <img src="assets/logos/idat-white.svg" alt="IDAT">
+          <img src="assets/logos/zegel-white.svg" alt="Zegel IPAE">
+          <img src="assets/logos/corriente-white.svg" alt="Corriente Alterna">
+          <span class="its-mark" aria-label="ITS">its</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Panel derecho: formulario de acceso ===== -->
+    <section class="login-panel">
+      <form class="login-form" id="loginForm" novalidate>
+        <div class="head">
+          <span class="caption">Bienvenido</span>
+          <h2>Inicia sesión</h2>
+          <p>Usa tu usuario institucional para continuar.</p>
+        </div>
+
+        <!-- Error general (credenciales vacías / inválidas) -->
+        <div class="alert form-alert" id="formAlert" role="alert">
+          <i data-icon="alert"></i><span>Revisa tu usuario y contraseña.</span>
+        </div>
+
+        <div class="field">
+          <label for="usuario">Usuario</label>
+          <div class="input-wrap">
+            <i data-icon="user" class="lead"></i>
+            <input class="input" id="usuario" name="usuario" autocomplete="username" placeholder="ej. aarcela" required>
+          </div>
+          <span class="field-error" id="usuarioError"></span>
+        </div>
+
+        <div class="field">
+          <label for="clave">Contraseña</label>
+          <div class="input-wrap">
+            <i data-icon="lock" class="lead"></i>
+            <input class="input" id="clave" name="clave" type="password" autocomplete="current-password" placeholder="••••••••" required>
+            <button type="button" class="icon-btn trail" id="togglePass" aria-label="Mostrar contraseña"><i data-icon="eye"></i></button>
+          </div>
+          <span class="field-error" id="claveError"></span>
+        </div>
+
+        <div class="row">
+          <label class="check"><input type="checkbox" name="recordar"> Recordarme</label>
+          <a class="link" href="#" id="forgot">¿Olvidaste tu contraseña?</a>
+        </div>
+
+        <button class="btn btn-primary btn-block" type="submit">Ingresar <i data-icon="arrow-right"></i></button>
+
+        <p class="login-foot">¿Problemas para ingresar? Escribe a <a class="link" href="#">soporte@inlearning.edu.pe</a></p>
+      </form>
+    </section>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/pages/login.js"></script>
+</body>
+</html>

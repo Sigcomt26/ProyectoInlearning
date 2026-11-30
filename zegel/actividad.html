@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Actividad · Zegel IPAE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body data-theme="zegel" data-app="zegel" data-menu="inicio" data-page="actividad" data-root="../">
+
+  <!-- Actividad: línea de tiempo agrupada (patrón Blackboard, con acciones directas) -->
+  <main class="main" id="main">
+    <div class="breadcrumb"><a href="inicio.html">Inicio</a><i data-icon="chevron-right"></i><strong>Actividad</strong></div>
+    <div class="page-head">
+      <div><h2>Actividad</h2><p>Todo lo que pasa en tus cursos, ordenado por prioridad.</p></div>
+      <div class="field" style="min-width:220px"><label for="filtro">Mostrar</label>
+        <select class="select" id="filtro">
+          <option value="">Todo</option><option value="entrega">Entregas</option><option value="examen">Exámenes</option>
+          <option value="nota">Notas</option><option value="material">Materiales</option><option value="anuncio">Anuncios</option>
+        </select></div>
+    </div>
+    <div class="timeline" id="timeline"></div>
+  </main>
+
+  <script src="../assets/js/icons.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/shell.js"></script>
+  <script src="../assets/js/pages/zegel-data.js"></script>
+  <script src="../assets/js/pages/zegel-actividad.js"></script>
+</body>
+</html>

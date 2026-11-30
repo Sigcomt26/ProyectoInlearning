@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio · Zegel IPAE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<!-- data-theme="zegel" cambia --brand a #FE004E en todo el aplicativo -->
+<body data-theme="zegel" data-app="zegel" data-menu="inicio" data-page="inicio" data-root="../">
+
+  <main class="main" id="main">
+    <div class="stack">
+
+      <!-- ===== Bienvenida (fija) ===== -->
+      <section class="welcome">
+        <div>
+          <span class="caption" style="color:rgba(255,255,255,.6)">Periodo 2026-II · Semana 15 de 16</span>
+          <h2>¡Hola, Camila!</h2>
+          <p>Tienes clases esta semana y 3 actividades por entregar.</p>
+          <div class="chips"><span class="chip">Desarrollo de Sistemas de Información</span><span class="chip">IV ciclo</span><span class="chip">Sede Lima Centro</span></div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-outline on-dark" type="button" id="customize"><i data-icon="grid"></i> Personalizar inicio</button>
+          <a class="btn btn-primary" href="cursos.html">Ir a mis cursos <i data-icon="arrow-right"></i></a>
+        </div>
+      </section>
+
+      <!-- Cada bloque con data-widget puede ocultarse desde "Personalizar inicio" -->
+
+      <!-- ===== Matrícula abierta (solo aparece en periodo de matrícula) ===== -->
+      <section class="matricula-bar" data-widget="matricula" data-label="Aviso de matrícula">
+        <span class="focus-ic"><i data-icon="graduation" class="ico-lg"></i></span>
+        <div class="focus-txt">
+          <span class="caption">Matrícula abierta · del 01/12/2026 al 20/03/2027</span>
+          <h4>Matricúlate al periodo 2027-I y asegura tu horario</h4>
+        </div>
+        <button class="btn btn-primary" type="button" id="matricula">Matricúlate 2027-I <i data-icon="arrow-right"></i></button>
+      </section>
+
+      <!-- ===== Foco: próximo paso + riesgo ===== -->
+      <section class="grid grid-2" id="focus" data-widget="foco" data-label="Tu próximo paso y alertas"></section>
+
+      <!-- ===== Indicadores ===== -->
+      <section class="grid grid-4" data-widget="indicadores" data-label="Indicadores" aria-label="Indicadores">
+        <div class="card kpi">
+          <div class="top">Promedio ponderado<span class="ic"><i data-icon="chart"></i></span></div>
+          <div class="val">15.8 <small>/ 20</small></div>
+          <div class="foot up">▲ 0.6 vs. periodo anterior</div>
+        </div>
+        <div class="card kpi">
+          <div class="top">Créditos aprobados<span class="ic"><i data-icon="graduation"></i></span></div>
+          <div class="val">72 <small>/ 120</small></div>
+          <div class="progress" aria-label="60% de avance"><span style="width:60%"></span></div>
+        </div>
+        <div class="card kpi">
+          <div class="top">Asistencia<span class="ic"><i data-icon="check"></i></span></div>
+          <div class="val">94%</div>
+          <div class="foot">Mínimo requerido: 70%</div>
+        </div>
+        <div class="card kpi">
+          <div class="top">Próximo pago<span class="ic"><i data-icon="wallet"></i></span></div>
+          <div class="val">S/ 420<small>.00</small></div>
+          <div class="foot">Cuota 5 · vence 05/12/2026</div>
+        </div>
+      </section>
+
+      <!-- ===== Horario semanal + Pendientes ===== -->
+      <section class="grid grid-2-1 widget-row">
+        <div class="card" data-widget="horario" data-label="Mi horario">
+          <div class="card-head"><h4>Mi horario</h4><span class="muted" id="monthLabel" style="font-size:var(--fs-sm)"></span></div>
+          <div class="card-body">
+            <div class="week" id="week" role="tablist" aria-label="Días de la semana"></div>
+            <div class="agenda" id="agenda" style="margin-top:14px"></div>
+          </div>
+        </div>
+        <div class="card" data-widget="pendientes" data-label="Pendientes">
+          <div class="card-head"><h4>Pendientes</h4><a class="link" href="actividad.html">Ver actividad</a></div>
+          <div class="card-body todo" id="todo"></div>
+        </div>
+      </section>
+
+      <!-- ===== Avance de carrera (patrón Trilce, adaptado a instituto) ===== -->
+      <section class="card avance" data-widget="avance" data-label="Mi avance y camino a titularte">
+        <div class="card-head"><h4>Mi avance de carrera</h4><a class="link" href="#" data-soon>Ver plan de estudios</a></div>
+        <div class="card-body avance-body" id="avance"></div>
+      </section>
+
+      <!-- ===== Avisos + Accesos rápidos ===== -->
+      <section class="grid grid-2-1 widget-row">
+        <div class="card" data-widget="avisos" data-label="Avisos del instituto">
+          <div class="card-head"><h4>Avisos del instituto</h4></div>
+          <div class="card-body todo" id="avisos"></div>
+        </div>
+        <div class="card" data-widget="accesos" data-label="Accesos rápidos">
+          <div class="card-head"><h4>Accesos rápidos</h4></div>
+          <div class="card-body quick">
+            <a href="pagos.html"><i data-icon="wallet"></i>Pagar cuota</a>
+            <a href="tramites.html#nueva"><i data-icon="file"></i>Solicitar trámite</a>
+            <a href="#" data-soon><i data-icon="award"></i>Certificados</a>
+            <a href="#" data-soon><i data-icon="layers"></i>Biblioteca virtual</a>
+            <a href="#" data-soon><i data-icon="building"></i>Bolsa de trabajo</a>
+            <a href="#" data-soon><i data-icon="mail"></i>Escribir a SAE</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="../assets/js/icons.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/shell.js"></script>
+  <script src="../assets/js/pages/zegel-data.js"></script>
+  <script src="../assets/js/pages/zegel-inicio.js"></script>
+</body>
+</html>

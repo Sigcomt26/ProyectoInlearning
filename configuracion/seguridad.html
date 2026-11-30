@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seguridad · Configuración InLearning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<!-- Tema InLearning (por defecto). Shell: app "seguridad", menú "seguridad". -->
+<body data-app="seguridad" data-menu="seguridad" data-root="../">
+
+  <main class="main" id="main">
+    <div class="breadcrumb">
+      <a href="../malla.html">Malla</a><i data-icon="chevron-right"></i>
+      <span>Configuración</span><i data-icon="chevron-right"></i>
+      <span>Seguridad</span><i data-icon="chevron-right"></i>
+      <strong id="crumb">Usuarios</strong>
+    </div>
+    <div class="page-head">
+      <div>
+        <h2 id="viewTitle">Usuarios</h2>
+        <p id="viewDesc">Administra quién puede ingresar a InLearning y a cada aplicativo.</p>
+      </div>
+      <div id="viewActions"></div>
+    </div>
+
+    <!-- Contenedor donde seguridad.js pinta la vista según el #hash -->
+    <div id="view"></div>
+  </main>
+
+  <script src="../assets/js/icons.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/shell.js"></script>
+  <script src="../assets/js/pages/seguridad.js"></script>
+</body>
+</html>

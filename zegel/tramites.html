@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trámites · Zegel IPAE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body data-theme="zegel" data-app="zegel" data-menu="pagos" data-page="tramites" data-root="../">
+
+  <!-- Trámites: seguimiento por etapas + catálogo para nueva solicitud -->
+  <main class="main" id="main">
+    <div class="breadcrumb"><a href="inicio.html">Inicio</a><i data-icon="chevron-right"></i><span>Pagos y trámites</span><i data-icon="chevron-right"></i><strong>Trámites</strong></div>
+    <div class="page-head">
+      <div><h2>Trámites</h2><p>Solicita constancias y documentos, y sigue su estado en línea.</p></div>
+      <a class="btn btn-outline" href="#" data-soon><i data-icon="book"></i> Guía de trámites</a>
+    </div>
+    <div class="tabs" id="tabs" style="margin-bottom:20px">
+      <button class="tab active" type="button" data-tab="mis">Mis solicitudes</button>
+      <button class="tab" type="button" data-tab="nueva">Nueva solicitud</button>
+    </div>
+    <div data-panel="mis" class="stack" id="mis" style="gap:14px"></div>
+    <div data-panel="nueva" hidden><div class="grid grid-3" id="catalogo"></div></div>
+  </main>
+
+  <script src="../assets/js/icons.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/shell.js"></script>
+  <script src="../assets/js/pages/zegel-data.js"></script>
+  <script src="../assets/js/pages/zegel-tramites.js"></script>
+</body>
+</html>

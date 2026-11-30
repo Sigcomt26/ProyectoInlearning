@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aplicativos · InLearning Escuelas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div class="malla">
+
+    <!-- ===== Barra superior de la malla ===== -->
+    <header class="malla-top">
+      <span class="inl-wordmark on-light">
+        <span class="mark">in</span>
+        <span class="txt">inlearning<small>Escuelas</small></span>
+      </span>
+      <div class="topbar-right">
+        <button class="icon-btn" type="button" id="bell" aria-label="Notificaciones"><i data-icon="bell"></i><span class="dot">3</span></button>
+        <!-- Menú de usuario: Configuración y Cerrar sesión (administrador) -->
+        <button class="user-chip" type="button" id="userBtn" aria-label="Menú de usuario">
+          <span class="avatar" id="userAvatar">AA</span>
+          <span class="who"><strong id="userName">Andrea Arcela</strong><small id="userRole">Administrador</small></span>
+          <i data-icon="chevron-down"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===== Saludo ===== -->
+    <section class="malla-hero">
+      <span class="caption" id="today">Hoy</span>
+      <h1 id="hello">Hola, Andrea</h1>
+      <p>¿A qué aplicativo quieres ingresar?</p>
+    </section>
+
+    <div class="malla-body">
+
+      <!-- ===== 1. Aplicativos: los 4 institutos ===== -->
+      <section class="malla-section" aria-labelledby="t-apps">
+        <h3 id="t-apps"><i data-icon="grid"></i> Institutos</h3>
+        <div class="grid grid-4" id="apps"><!-- Render en malla.js --></div>
+      </section>
+
+      <!-- ===== Resumen de dirección (solo administrador) ===== -->
+      <section class="malla-section" aria-labelledby="t-dir" id="dirSection">
+        <h3 id="t-dir"><i data-icon="chart"></i> Dirección</h3>
+        <a class="exec-card" href="dashboard.html">
+          <div class="ex-title"><h4>Dashboard de dirección</h4><p>Matrícula, morosidad, asistencia y deserción de los 4 institutos.</p></div>
+          <div class="ex-kpi"><small>Matriculados</small><strong>41,280</strong></div>
+          <div class="ex-kpi"><small>Morosidad</small><strong>11.8%</strong></div>
+          <div class="ex-kpi"><small>En riesgo</small><strong>1,033</strong></div>
+          <span class="btn btn-primary">Ver dashboard <i data-icon="arrow-right"></i></span>
+        </a>
+      </section>
+
+      <!-- ===== 2. Otros aplicativos (Configuración ahora vive en el menú del usuario) ===== -->
+      <section class="malla-section" aria-labelledby="t-otros">
+        <h3 id="t-otros"><i data-icon="globe"></i> Otros</h3>
+        <div class="grid grid-3">
+          <div class="admin-card disabled" aria-disabled="true">
+            <span class="ic"><i data-icon="globe"></i></span>
+            <div><h4>Intranet <span class="badge neutral">Opcional</span></h4><p>Se habilitará si se incluye en el alcance.</p></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/pages/malla.js"></script>
+</body>
+</html>
