@@ -41,12 +41,39 @@
           { page: 'pagos', label: 'Pagos', icon: 'wallet', href: 'pagos.html' },
           { page: 'tramites', label: 'Trámites', icon: 'file', href: 'tramites.html' },
           { label: 'Certificados', icon: 'award' }
+        ] }
+      ]
+    },
+
+    // Zegel · rol Administrador: gestión académica inspirada en Smart (programación, matrícula, descuentos)
+    'zegel-admin': {
+      title: 'Zegel IPAE',
+      subtitle: 'Gestión académica',
+      logo: 'assets/logos/zegel-white.svg',
+      user: null, // usuario de la sesión (Administrador)
+      dashGeneral: true, // ícono al dashboard general de dirección
+      menus: [
+        { key: 'dashboard', label: 'Dashboard', href: 'admin-dashboard.html', items: [
+          { page: 'admin-dashboard', label: 'Resumen del instituto', icon: 'chart', href: 'admin-dashboard.html' },
+          { label: 'Dashboard general', icon: 'grid', href: '@root dashboard.html' }
         ] },
-        // Mantenedores propios del aplicativo (cada instituto administra los suyos)
-        { key: 'config', label: 'Configuración', href: 'configuracion.html#carreras', items: [
-          { view: 'carreras', label: 'Carreras', icon: 'graduation', href: 'configuracion.html#carreras' },
-          { view: 'periodos', label: 'Periodos académicos', icon: 'calendar', href: 'configuracion.html#periodos' },
-          { view: 'sedes', label: 'Sedes', icon: 'building', href: 'configuracion.html#sedes' }
+        { key: 'programacion', label: 'Programación', href: 'programacion.html#promociones', items: [
+          { view: 'promociones', label: 'Promociones', icon: 'layers', href: 'programacion.html#promociones' },
+          { view: 'secciones', label: 'Secciones', icon: 'users', href: 'programacion.html#secciones' },
+          { view: 'horarios', label: 'Horarios', icon: 'clock', href: 'programacion.html#horarios' }
+        ] },
+        { key: 'matricula', label: 'Matrícula', href: 'matricula.html#bandeja', items: [
+          { view: 'bandeja', label: 'Bandeja de matrícula', icon: 'task', href: 'matricula.html#bandeja' },
+          { view: 'tramites', label: 'Trámites académicos', icon: 'file', href: 'matricula.html#tramites' }
+        ] },
+        { key: 'descuentos', label: 'Descuentos', href: 'descuentos.html#reglas', items: [
+          { view: 'reglas', label: 'Reglas de descuento', icon: 'award', href: 'descuentos.html#reglas' },
+          { view: 'simulador', label: 'Simulador', icon: 'card', href: 'descuentos.html#simulador' }
+        ] },
+        { key: 'config', label: 'Configuración', href: 'configuracion.html#productos', items: [
+          { view: 'productos', label: 'Productos y divisiones', icon: 'graduation', href: 'configuracion.html#productos' },
+          { view: 'curriculos', label: 'Currículos (malla)', icon: 'book', href: 'configuracion.html#curriculos' },
+          { view: 'periodos', label: 'Periodos y sedes', icon: 'calendar', href: 'configuracion.html#periodos' }
         ] }
       ]
     },
@@ -97,7 +124,7 @@
         <div class="sidebar-section">${esc(menu.label)}</div>
         <nav class="sidebar-nav">
           ${menu.items.map((it) => `
-            <a class="sidebar-link" ${it.href ? `href="${it.href}"` : 'href="#" data-soon'} data-page="${it.page || ''}" data-view="${it.view || ''}" title="${esc(it.label)}">
+            <a class="sidebar-link" ${it.href ? `href="${it.href.replace('@root ', root)}"` : 'href="#" data-soon'} data-tone="${it.tone || ''}" data-page="${it.page || ''}" data-view="${it.view || ''}" title="${esc(it.label)}">
               ${icon(it.icon)}<span>${esc(it.label)}</span>
             </a>`).join('')}
         </nav>
@@ -118,6 +145,7 @@
             </nav>
           </div>
           <div class="topbar-right">
+            ${app.dashGeneral ? `<a class="icon-btn" href="${root}dashboard.html" title="Dashboard general de dirección" aria-label="Dashboard general de dirección">${icon('chart')}</a>` : ''}
             <a class="icon-btn" href="${root}malla.html" title="Malla de aplicativos" aria-label="Malla de aplicativos">${icon('grid')}</a>
             <button class="icon-btn" type="button" data-soon aria-label="Notificaciones">${icon('bell')}<span class="dot">3</span></button>
             <button class="user-chip" type="button" data-user-menu aria-label="Menú de usuario">

@@ -15,9 +15,17 @@
     { key: 'its', name: 'ITS', desc: 'Instituto técnico superior: carreras técnicas y formación continua.', logo: '', tags: ['6 carreras', '3 sedes'] }
   ];
 
+  let zegelHref = 'zegel/inicio.html';
+
   document.addEventListener('DOMContentLoaded', () => {
     // 1) Datos del usuario en sesión
     const user = getUser();
+    const esAdmin = user.admin !== false && /administrador/i.test(user.role || 'Administrador');
+    // El estudiante solo ve su instituto; el administrador ve los 4, Dirección y Otros
+    const apps = esAdmin ? APPS : APPS.filter((a) => a.key === 'zegel');
+    zegelHref = esAdmin ? 'zegel/admin-dashboard.html' : 'zegel/inicio.html';
+    if (!esAdmin) ['dirSection'].forEach((id) => { const n = document.getElementById(id); if (n) n.hidden = true; });
+    if (!esAdmin) document.getElementById('t-otros')?.closest('section')?.setAttribute('hidden', '');
     document.getElementById('userName').textContent = user.name;
     document.getElementById('userRole').textContent = user.role;
     document.getElementById('userAvatar').textContent = initials(user.name);
@@ -25,8 +33,8 @@
     document.getElementById('today').textContent = new Date().toLocaleDateString('es-PE', { weekday: 'long', day: 'numeric', month: 'long' });
 
     // 2) Tarjetas de los institutos (ITS no tiene SVG exportado: se usa marca de texto)
-    document.getElementById('apps').innerHTML = APPS.map((a) => `
-      <a class="app-card" data-app="${a.key}" href="${a.href || '#'}" ${a.href ? '' : 'data-soon'}>
+    document.getElementById('apps').innerHTML = apps.map((a) => `
+      <a class="app-card" data-app="${a.key}" href="${a.key === 'zegel' ? zegelHref : (a.href || '#')}" ${a.href ? '' : 'data-soon'}>
         <div class="band">${a.logo ? `<img src="${a.logo}" alt="${esc(a.name)}">` : '<span class="its-mark">its</span>'}</div>
         <div class="info">
           <h4>${esc(a.name)}</h4>
@@ -40,6 +48,7 @@
 
     // Menú del usuario (rol Administrador → Configuración / Cerrar sesión)
     userMenu(document.getElementById('userBtn'), { ...user, email: user.email || 'aarcela@inlearning.edu.pe' }, '');
+    if (!esAdmin) document.getElementById('apps').classList.replace('grid-4', 'grid-2');
 
     // 3) Aplicativos aún no maquetados y otros avisos
     document.addEventListener('click', (e) => {

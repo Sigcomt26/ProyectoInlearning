@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reglas de descuento · Zegel IPAE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<!-- Administrador de Zegel: pantallas inspiradas en Smart (gestor académico) -->
+<body data-theme="zegel" data-app="zegel-admin" data-menu="descuentos" data-root="../">
+
+  <main class="main" id="main">
+    <div class="breadcrumb"><a href="admin-dashboard.html">Inicio</a><i data-icon="chevron-right"></i><span>Descuentos</span><i data-icon="chevron-right"></i><strong id="crumb">Reglas de descuento</strong></div>
+    <div class="page-head">
+      <div><h2 id="viewTitle">Reglas de descuento</h2><p id="viewDesc"></p></div>
+      <button class="btn btn-primary" type="button" id="newBtn"><i data-icon="plus"></i> <span>Nuevo</span></button>
+    </div>
+    <div id="view"></div>
+  </main>
+
+  <script src="../assets/js/icons.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/shell.js"></script>
+  <script src="../assets/js/pages/zegel-admin-data.js"></script>
+  <script src="../assets/js/pages/zegel-admin-ui.js"></script>
+  <script src="../assets/js/pages/zegel-descuentos.js"></script>
+</body>
+</html>
